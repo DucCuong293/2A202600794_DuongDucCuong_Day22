@@ -31,18 +31,18 @@ assert COMPUTE_TIER in ("T4", "BIGGPU"), f"Invalid COMPUTE_TIER: {COMPUTE_TIER}"
 
 # Tier-specific hyperparameters
 if COMPUTE_TIER == "T4":
-    BASE_MODEL = "unsloth/Qwen2.5-3B-bnb-4bit"
-    MAX_LEN = 512
+    BASE_MODEL = "unsloth/Qwen2.5-0.5B-bnb-4bit"
+    MAX_LEN = 256
     PER_DEVICE_BATCH = 1
-    GRAD_ACCUM = 8
+    GRAD_ACCUM = 4
 else:  # BIGGPU
     BASE_MODEL = "unsloth/Qwen2.5-7B-bnb-4bit"
     MAX_LEN = 1024
     PER_DEVICE_BATCH = 2
     GRAD_ACCUM = 4
 
-SFT_DATASET = os.environ.get("SFT_DATASET", "5CD-AI/Vietnamese-alpaca-cleaned")
-SFT_SLICE = 1000
+SFT_DATASET = os.environ.get("SFT_DATASET", "bkai-foundation-models/vietnamese-alpaca-52k")
+SFT_SLICE = 500
 NUM_EPOCHS = 1
 
 REPO_ROOT = Path.cwd().parent if Path.cwd().name == "notebooks" else Path.cwd()
